@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title class="section-title text-center fw-bold" style="color:#c9a24e;">About - The Vineyard Restaurant</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<!-- Custom Styles -->
+<link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+<body>
+
+<!-- Welcome Announcement Modal -->
+<div class="modal fade" id="welcomeModal" tabindex="-1" data-bs-backdrop="true" data-bs-keyboard="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content text-center p-4 position-relative">
+
+      <!-- CLOSE BUTTON -->
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button>
+
+      <!-- Image -->
+      <img src="./images/welcome-sign-with-autumn-leaves-and-greenery-photo.jpg" 
+           alt="Welcome Notice" 
+           class="img-fluid mb-4 mt-3" 
+           style="border-radius:12px; max-height:250px; object-fit:cover;">
+
+      <h2 class="mb-3" style="color:#c9a24e; font-family: 'Playfair Display', serif;">
+      The Vineyard Restaurant
+      </h2>
+      <p  style="font-size: 1.1rem;">
+        We are delighted to announce that <strong>The Vineyard Restaurant</strong> is now
+      </p>
+      <h3 style="color: #c9a24e; font-weight: 700;">OPEN</h3>
+      <p style="font-size: 1.1rem;">
+        We warmly invite you to enjoy our dining experience, freshly prepared dishes, and excellent service.
+      </p>
+
+      <p class="mb-4 text-muted">
+        We look forward to serving you.
+      </p>
+
+      <button type="button" class="btn btn-gold btn-lg px-4" data-bs-dismiss="modal">
+        Get Started
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- First Time Voucher Modal -->
+<div class="modal fade" id="voucherModal" tabindex="-1" data-bs-backdrop="true" data-bs-keyboard="true">
+  <div class="modal-dialog modal-dialog-centered modal-md modal-dialog-scrollable">
+    <div class="modal-content text-center p-3 p-md-4 position-relative">
+
+      <!-- CLOSE BUTTON -->
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-2 m-md-3" data-bs-dismiss="modal"></button>
+
+      <!-- Image -->
+      <img src="./images/voucher.jpg" alt="Voucher Promo"
+           class="img-fluid mb-3 mt-3"
+           style="border-radius:10px; max-height:180px; object-fit:cover;">
+
+      <!-- Title -->
+      <h2 class="mb-2 fs-5 fs-md-3" style="font-family: 'Playfair Display', serif;">
+        Welcome Gift 🎁
+      </h2>
+
+      <!-- Subtitle -->
+      <p class="text-muted mb-3 small">
+        Enjoy exclusive discounts on your first visit
+      </p>
+
+      <!-- Voucher Code -->
+      <div class="mb-3">
+        <p class="mb-1 text-muted small">Your Voucher Code</p>
+
+        <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
+
+          <input type="text" id="voucherCode"
+                 value="VINEYARD50"
+                 readonly
+                 class="form-control text-center fw-bold form-control-sm"
+                 style="max-width:160px; border:2px dashed #c8a96a;">
+
+          <button class="btn btn-gold btn-sm" onclick="copyVoucher()">
+            Copy
+          </button>
+
+        </div>
+
+        <small id="copyMsg" class="text-success d-none">Copied!</small>
+      </div>
+
+      <!-- Discount Options -->
+      <div class="row g-2 g-md-3 mb-3">
+
+        <div class="col-4">
+          <div class="p-2 p-md-3 border rounded">
+            <h4 class="mb-1 fs-6 fs-md-4" style="color:#c8a96a;">50%</h4>
+            <p class="mb-0 small">Luxury Dining</p>
+          </div>
+        </div>
+
+        <div class="col-4">
+          <div class="p-2 p-md-3 border rounded">
+            <h4 class="mb-1 fs-6 fs-md-4" style="color:#c8a96a;">30%</h4>
+            <p class="mb-0 small">Selected Menu</p>
+          </div>
+        </div>
+
+        <div class="col-4">
+          <div class="p-2 p-md-3 border rounded">
+            <h4 class="mb-1 fs-6 fs-md-4" style="color:#c8a96a;">20%</h4>
+            <p class="mb-0 small">All Orders</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CTA -->
+      <a href="./reservation.html" class="btn btn-gold btn-sm btn-md-lg px-3 px-md-4">
+        Redeem Now
+      </a>
+
+      <!-- Footer Note -->
+      <div class="mt-2 mt-md-3">
+        <small class="text-muted" style="font-size:0.75rem;">
+          *Use this code when you're a first timer
+        </small>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand logo-brand d-flex align-items-center" href="./index.html">
+      <span class="logo-img"></span>
+      The Vineyard Restaurant
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="./about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="./menu.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="./deliveries.html">Deliveries</a></li>
+        <li class="nav-item"><a class="nav-link" href="./blogs.html">Blogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="./whatson.html">What's On</a></li>
+        <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
+        <li class="nav-item">
+          <a class="btn btn-gold ms-3" href="./reservation.html">Reservation</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero animate">
+  <div>
+    <h1 class="mt-4 animate">The Vineyard Restaurant</h1>
+    <p class="section-title text-white fs-6 fs-md-5 fs-lg-4">Bringing people together through a shared harvest for all</p>
+    <a href="./reservation.html" class="btn btn-gold mt-3">Book a Table</a>
+  </div>
+</section>
+<!-- About Content -->
+<section class="container mt-5 bg-dark rounded">
+  <div class="row align-items-center">
+    <!-- LEFT: Text -->
+    <div class="col-6 col-sm-6 col-md-6`text-md-start">
+      <h2 class="section-title">Our Story</h2>
+      <p class="section-title text-white fs-6 fs-md-5 fs-lg-4 text-justify animate">
+        The Vineyard Restaurant is a celebration of culinary artistry, inspired by the beauty of vineyards and the richness of seasonal ingredients. 
+        We bring together tradition and innovation to create an unforgettable dining experience that blends taste, ambiance, and service.
+      </p>
+    </div>
+    <!-- RIGHT: Image -->
+    <div class="col-6 col-sm-6 col-md-6">
+      <img src="./images/Index/Story.jpeg" 
+           alt="Our Story" 
+           class="img-fluid rounded shadow">
+    </div>
+  </div>
+</section>
+
+<!-- Video Section -->
+<section class="video-section d-flex justify-content-center align-items-center mt-4">
+  <div class="video-container">
+    <video autoplay muted loop controls>
+      <source src="./videos/Vineyard2.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+  </div>
+</section>
+
+<!-- Signature Dishes -->
+<section class="container animate">
+  <h2 class="section-title text-center">Signature Dishes</h2>
+
+  <div class="row g-3">
+
+    <div class="col-6 col-sm-6 col-md-3">
+      <div class="card h-100">
+        <img src="./images/Index/Two-way Marinating Beef.jpeg" class="card-img-top" alt="Beef">
+        <div class="card-body">
+          <h5 class="card-title">Two-Way Marinating Beef</h5>
+          <p>Sweet and savory marinated beef with bold spices and fresh ingredients.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-sm-6 col-md-3">
+      <div class="card h-100">
+        <img src="./images/Index/Poached-Dory.jpeg" class="card-img-top" alt="Dory">
+        <div class="card-body">
+          <h5 class="card-title">Poached Dory with Clams</h5>
+          <p>Classic seafood dish with creamy textures and rich flavors.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-sm-6 col-md-3">
+      <div class="card h-100">
+        <img src="./images/Index/Mango-Almond.jpeg" class="card-img-top" alt="Dessert">
+        <div class="card-body">
+          <h5 class="card-title">Mango & Almond Chiffon Cake</h5>
+          <p>Light, elegant dessert finished with mango and almond layers.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-sm-6 col-md-3">
+      <div class="card h-100">
+        <img src="./images/Index/Russian-Strawberry-Charlotte.jpeg" class="card-img-top" alt="Dessert">
+        <div class="card-body">
+          <h5 class="card-title">Russian Strawberry Charlotte</h5>
+          <p>10-inch chiffon cake filled with strawberry cream. Topped with a kiwi and chocolate.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Reservation CTA -->
+<section class="reservation-section text-center animate">
+  <h2 class="section-title">Experience Fine Dining</h2>
+  <p class="text-white">Reserve your table and enjoy a memorable experience.</p>
+  <a href="./reservation.html" class="btn btn-gold">Book a Table</a>
+</section>
+
+<!-- Footer -->
+<footer class="mt-5 bg-dark text-white text-center p-4">
+
+  <div class="mb-3">
+    <a href="https://facebook.com/thevineyardpangasinan" target="_blank" class="social-icon">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+    </a>
+
+    <a href="https://instagram.com/thevineyardpangasinan" target="_blank" class="social-icon">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png">
+    </a>
+
+    <a href="https://www.threads.net/@thevineyardpangasinan" target="_blank" class="social-icon">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968772.png">
+    </a>
+
+    <a href="https://www.tripadvisor.com/" target="_blank" class="social-icon">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111708.png">
+    </a>
+  </div>
+
+  <p class="mb-0">&copy; 2026 The Vineyard Restaurant. All rights reserved.</p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="./javascript/script.js"></script>
+
+</body>
+</html>
